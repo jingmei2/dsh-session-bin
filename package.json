@@ -1,13 +1,16 @@
 {
   "name": "@jingmei2/dsh-session-bin",
-  "version": "0.1.3",
+  "version": "0.2.1",
   "type": "module",
-  "description": "Physically delete DeepSeek Harness Sessions with an undoable recycle bin: move a Session log out of its workspace, restore it, or purge it for good.",
+  "description": "Organise DeepSeek Harness Sessions: drag them into custom groups, file a loose Session into its workspace, and delete logs through an undoable recycle bin.",
   "keywords": [
     "dsh",
     "dsh-plugin",
     "deepseek-harness",
     "session",
+    "session-manager",
+    "groups",
+    "organize",
     "delete",
     "recycle-bin",
     "trash",
@@ -82,6 +85,7 @@
   "files": [
     "index.js",
     "core.js",
+    "groups.js",
     "client.js",
     "cordis.patch.yml",
     "locale/*.json",
@@ -119,8 +123,8 @@
   },
   "dshhub": {
     "schemaVersion": 1,
-    "displayName": "Session Bin",
-    "summary": "Physically delete DeepSeek Harness Sessions through an undoable recycle bin — trash, restore, or purge for good, from the sidebar, the settings page, or the session_trash agent tool.",
+    "displayName": "Session Bin & Groups",
+    "summary": "Organise Harness Sessions by hand: drag them into custom groups, file a loose Session into the workspace of its working directory, and delete logs through an undoable recycle bin — from the sidebar, a management page, the settings page, or the session_trash agent tool.",
     "categories": [
       "会话管理",
       "Web UI",

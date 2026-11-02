@@ -6,6 +6,7 @@
  * `session_trash` tool. Both call the same core functions.
  */
 import {
+  assertSessionId,
   emptyTrash,
   listEntries,
   purgeEntry,
@@ -15,6 +16,16 @@ import {
   trashSession,
   TrashError,
 } from './core.js';
+import {
+  assignSession,
+  createGroup,
+  deleteGroup,
+  moveGroup,
+  mutateState,
+  pruneSessions,
+  readState,
+  renameGroup,
+} from './groups.js';
 
 export const inject = ['webServer'];
 
@@ -109,6 +120,53 @@ function makeDeps(ctx) {
       if (!workspace || typeof workspace.insertSessionBefore !== 'function') return;
       await workspace.insertSessionBefore(sessionId, beforeSessionId ?? undefined);
     },
+    /**
+     * Titles for a batch of Sessions, folded by the Host's own snapshot reader.
+     * Titles are cosmetic here: a Host without the batch reader still lists every
+     * Session, only without a name.
+     */
+    async titles(sessionIds) {
+      const folded = new Map();
+      const query = readService(ctx, 'sessionQuery');
+      if (!query || typeof query.readTitleSnapshots !== 'function' || sessionIds.length === 0) return folded;
+      try {
+        const results = await query.readTitleSnapshots(sessionIds);
+        for (const result of Array.isArray(results) ? results : []) {
+          if (!result || result.status !== 'fulfilled') continue;
+          const value = result.value && result.value.title;
+          const title = value && typeof value.title === 'string' ? value.title.trim() : '';
+          if (title.length > 0) folded.set(result.sessionId, title);
+        }
+      } catch {
+        /* cosmetic only */
+      }
+      return folded;
+    },
+    listWorkspaces() {
+      const reg = registry();
+      return reg && typeof reg.list === 'function' ? reg.list() : [];
+    },
+    async resolveWorkspaceByPath(path) {
+      const reg = registry();
+      if (!reg || typeof reg.resolveByPath !== 'function') return undefined;
+      try {
+        return await reg.resolveByPath(path);
+      } catch {
+        return undefined;
+      }
+    },
+    async createWorkspace(path) {
+      const reg = registry();
+      if (!reg || typeof reg.create !== 'function') {
+        throw new TrashError('E_NO_REGISTRY', '当前 Harness 没有工作区注册表，无法保存到工作空间。', 409);
+      }
+      return await reg.create(path);
+    },
+    async deleteWorkspace(workspaceId) {
+      const reg = registry();
+      if (!reg || typeof reg.delete !== 'function') return;
+      await reg.delete(workspaceId);
+    },
     archivedIds,
     pinnedIds,
     /**
@@ -188,6 +246,99 @@ async function readJsonBody(request) {
   }
 }
 
+/** One read for the management panel: every Session with its group-relevant facts. */
+async function listSessions({ roots, deps }) {
+  const headers = (await deps.allHeaders()).filter((header) => header && typeof header.id === 'string');
+  const workspaces = deps.listWorkspaces();
+  const owner = new Map();
+  for (const workspace of workspaces) {
+    for (const id of Array.isArray(workspace.sessionIds) ? workspace.sessionIds : []) {
+      if (!owner.has(id)) owner.set(id, { id: workspace.id, title: workspace.title, path: workspace.path });
+    }
+  }
+  const archived = new Set(deps.archivedIds());
+  const pinned = new Set(deps.pinnedIds());
+  const titles = await deps.titles(headers.map((header) => header.id));
+  const sessions = [];
+  for (const header of headers) {
+    sessions.push({
+      id: header.id,
+      title: titles.get(header.id) ?? null,
+      cwd: header.cwd ?? null,
+      createdAt: header.createdAt ?? null,
+      origin: header.origin ?? null,
+      parentSession: header.parentSession ?? null,
+      workspace: owner.get(header.id) ?? null,
+      archived: archived.has(header.id),
+      pinned: pinned.has(header.id),
+      running: await deps.isRunning(header.id),
+    });
+  }
+  return {
+    sessions,
+    workspaces: workspaces.map((workspace) => ({
+      id: workspace.id,
+      title: workspace.title,
+      path: workspace.path,
+      sessionIds: Array.isArray(workspace.sessionIds) ? [...workspace.sessionIds] : [],
+    })),
+    state: await readState(roots),
+  };
+}
+
+/**
+ * Account a loose Session inside a Workspace.
+ *
+ * The Host's `attachSession` insists the Session's cwd equals the Workspace
+ * path, and nothing can move a Session between two Workspaces — so this is a
+ * one-way "put it where its directory says it belongs", creating that Workspace
+ * when it does not exist yet. Anything else is refused with a readable reason
+ * instead of a silent no-op.
+ */
+async function attachToWorkspace({ sessionId, deps }) {
+  assertSessionId(sessionId);
+  const owner = deps.workspaceFor(sessionId);
+  if (owner) {
+    throw new TrashError(
+      'E_ALREADY_ACCOUNTED',
+      `这个会话已经属于工作区「${owner.title || owner.path || owner.id}」。DeepSeek Harness 不允许跨工作区搬会话`
+        + '（挂载要求会话的工作目录等于工作区路径），所以这里不提供移到另一个工作区。',
+      409,
+      { workspaceId: owner.id },
+    );
+  }
+  if (deps.archivedIds().includes(sessionId)) {
+    throw new TrashError('E_ARCHIVED', '这个会话还在回收站（已归档）里，先恢复它再保存到工作空间。', 409);
+  }
+  const header = (await deps.allHeaders()).find((item) => item && item.id === sessionId);
+  const cwd = header && typeof header.cwd === 'string' ? header.cwd.trim() : '';
+  if (cwd.length === 0) {
+    throw new TrashError('E_NO_CWD', '读不到这个会话的工作目录，无法判断它该进哪个工作空间。', 409);
+  }
+  let workspace = await deps.resolveWorkspaceByPath(cwd);
+  const created = workspace === undefined;
+  if (created) workspace = await deps.createWorkspace(cwd);
+  try {
+    await deps.attach(workspace.id, sessionId);
+  } catch (error) {
+    // A Workspace created for this attempt must not linger when the attach is
+    // refused, otherwise a failed click leaves an empty group behind.
+    if (created) {
+      try {
+        await deps.deleteWorkspace(workspace.id);
+      } catch {
+        /* best effort */
+      }
+    }
+    const message = error instanceof Error ? error.message : String(error);
+    throw new TrashError('E_ATTACH', `保存到工作空间失败：${message}`, 409);
+  }
+  return {
+    workspace: { id: workspace.id, title: workspace.title, path: workspace.path },
+    created,
+  };
+}
+
 function createOperations(ctx) {
   const deps = makeDeps(ctx);
   const roots = resolveRoots();
@@ -196,6 +347,29 @@ function createOperations(ctx) {
     switch (request.op) {
       case 'list':
         return { entries: await listEntries(roots) };
+      case 'sessions':
+        return await listSessions({ roots, deps });
+      case 'groups':
+        return { state: await readState(roots) };
+      case 'group-create':
+        return { state: await mutateState(roots, (state) => createGroup(state, request.title)) };
+      case 'group-rename':
+        return { state: await mutateState(roots, (state) => renameGroup(state, request.groupId, request.title)) };
+      case 'group-delete':
+        return { state: await mutateState(roots, (state) => deleteGroup(state, request.groupId)) };
+      case 'group-move':
+        return {
+          state: await mutateState(roots, (state) => moveGroup(state, request.groupId, request.beforeGroupId ?? null)),
+        };
+      case 'assign':
+        return {
+          state: await mutateState(
+            roots,
+            (state) => assignSession(state, request.sessionId, request.groupId ?? null, request.beforeSessionId),
+          ),
+        };
+      case 'workspace-attach':
+        return await attachToWorkspace({ sessionId: request.sessionId, deps });
       case 'trash':
         return await trashSession({
           sessionId: request.sessionId,
@@ -218,10 +392,24 @@ function createOperations(ctx) {
         };
       case 'restore':
         return await restoreEntry({ entryId: request.entryId, roots, deps });
-      case 'purge':
-        return await purgeEntry({ entryId: request.entryId, roots });
-      case 'empty':
-        return await emptyTrash({ roots });
+      case 'purge': {
+        // Read the entry first: purging is final, and a purged Session must not
+        // keep a dangling membership (its id would never come back).
+        const entries = await listEntries(roots);
+        const entry = entries.find((candidate) => candidate.id === request.entryId);
+        const result = await purgeEntry({ entryId: request.entryId, roots });
+        if (entry && entry.sessionId) {
+          await mutateState(roots, (state) => pruneSessions(state, [entry.sessionId]));
+        }
+        return result;
+      }
+      case 'empty': {
+        const entries = await listEntries(roots);
+        const result = await emptyTrash({ roots });
+        const ids = entries.map((entry) => entry.sessionId).filter(Boolean);
+        if (ids.length > 0) await mutateState(roots, (state) => pruneSessions(state, ids));
+        return result;
+      }
       default:
         throw new TrashError('E_BAD_OP', `unknown operation: ${JSON.stringify(request.op)}`, 400);
     }

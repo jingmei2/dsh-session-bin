@@ -95,6 +95,70 @@ window.__ModuleLoader__.load({
         archivedTag: '已归档',
         runningTag: '运行中',
         noWorkspace: '未分组',
+        actionFailed: '操作失败：{message}',
+        panelLabel: '会话分组',
+        groupsHint: '把会话拖到左侧分组即可归类；拖动行本身可以调整顺序。分组只改变这里的整理方式，不会移动会话日志。',
+        newGroup: '新建分组',
+        groupNamePlaceholder: '分组名称',
+        create: '创建',
+        rename: '重命名',
+        save: '保存',
+        deleteGroup: '删除',
+        confirmDeleteGroup: '确认删除',
+        allSessions: '全部会话',
+        ungroupedLabel: '未分组',
+        untitledGroup: '（未命名分组）',
+        searchPlaceholder: '搜索会话',
+        emptyGroup: '这个分组还没有会话。把会话拖进来即可。',
+        emptyAll: '还没有会话。',
+        countTag: '{count}',
+        workspaceSave: '保存到工作空间',
+        workspaceSaveHint: '把这条会话归入它工作目录对应的工作区',
+        workspaceSaved: '已保存到工作区「{title}」',
+        workspaceCreated: '已新建工作区「{title}」并保存',
+        moveMenu: '移入分组…',
+        moveTitle: '移入分组',
+        moveHint: '选一个分组，把「{title}」放进去。',
+        hoverGroup: '分组：{name}',
+        busyNote: '处理中…',
+        openHint: '打开会话',
+        panelLabel: '会话分组',
+        groupsHint: '把会话拖到左侧分组即可归类；拖动行本身可以调整顺序。分组只是这里的整理方式，不会移动会话日志。',
+        newGroup: '新建分组',
+        groupNamePlaceholder: '分组名称',
+        create: '创建',
+        rename: '重命名',
+        save: '保存',
+        deleteGroup: '删除',
+        confirmDeleteGroup: '确认删除',
+        allSessions: '全部会话',
+        ungroupedLabel: '未分组',
+        untitledGroup: '（未命名分组）',
+        searchPlaceholder: '搜索会话',
+        emptyGroup: '这个分组还没有会话，把会话拖进来即可。',
+        emptyAll: '还没有会话。',
+        countTag: '{count} 个',
+        workspaceSave: '保存到工作空间',
+        workspaceSaveHint: '把这条会话归入它工作目录对应的那个工作区',
+        workspaceSaved: '已保存到工作区「{title}」',
+        workspaceCreated: '已新建工作区「{title}」并保存',
+        moveMenu: '移动会话…',
+        moveTitle: '移动会话',
+        moveHint: '把「{title}」放进一个分组，或归入它工作目录所属的工作空间。',
+        moveGroupSection: '分组',
+        moveWorkspaceSection: '工作空间',
+        moveWorkspaceNote: '工作空间由会话的工作目录决定，DSH 不允许把会话搬进另一个工作空间，所以这里只有它自己的那一个可以选。',
+        workspaceCurrent: '当前工作空间：{title}',
+        workspaceNone: '这个会话还不属于任何工作空间。',
+        workspaceAttach: '加入工作空间「{title}」',
+        workspaceAttachCreate: '新建工作空间「{title}」并加入',
+        workspaceAttachHint: '它的工作目录就是这个路径',
+        workspaceLocked: '工作空间由工作目录决定，不能直接把会话搬到这里',
+        workspaceNoCwd: '读不到这个会话的工作目录，无法归入工作空间。',
+        moveGroupHint: '分组是你自己建的整理方式，和它在哪里、归哪个工作空间无关。',
+        hoverGroup: '分组：{name}',
+        busyNote: '处理中…',
+        openHint: '打开会话',
       },
       en: {
         menuDelete: 'Delete permanently…',
@@ -162,6 +226,70 @@ window.__ModuleLoader__.load({
         archivedTag: 'archived',
         runningTag: 'running',
         noWorkspace: 'Ungrouped',
+        actionFailed: 'That did not work: {message}',
+        panelLabel: 'Session groups',
+        groupsHint: 'Drag a Session onto a group on the left to file it; drag rows to reorder. Groups only change how this page organises Sessions — no log is moved.',
+        newGroup: 'New group',
+        groupNamePlaceholder: 'Group name',
+        create: 'Create',
+        rename: 'Rename',
+        save: 'Save',
+        deleteGroup: 'Delete',
+        confirmDeleteGroup: 'Delete it',
+        allSessions: 'All Sessions',
+        ungroupedLabel: 'Ungrouped',
+        untitledGroup: '(untitled group)',
+        searchPlaceholder: 'Search Sessions',
+        emptyGroup: 'No Sessions in this group yet. Drag one in.',
+        emptyAll: 'No Sessions yet.',
+        countTag: '{count}',
+        workspaceSave: 'Save to workspace',
+        workspaceSaveHint: 'Account this Session in the workspace its working directory belongs to',
+        workspaceSaved: 'Saved to the workspace “{title}”',
+        workspaceCreated: 'Created the workspace “{title}” and saved it there',
+        moveMenu: 'Move to group…',
+        moveTitle: 'Move to group',
+        moveHint: 'Pick a group for “{title}”.',
+        hoverGroup: 'Group: {name}',
+        busyNote: 'Working…',
+        openHint: 'Open Session',
+        panelLabel: 'Session groups',
+        groupsHint: 'Drag a Session onto a group on the left to file it; drag a row to reorder. Groups only change how this panel is organised — no Session log is moved.',
+        newGroup: 'New group',
+        groupNamePlaceholder: 'Group name',
+        create: 'Create',
+        rename: 'Rename',
+        save: 'Save',
+        deleteGroup: 'Delete',
+        confirmDeleteGroup: 'Delete it',
+        allSessions: 'All Sessions',
+        ungroupedLabel: 'Ungrouped',
+        untitledGroup: '(untitled group)',
+        searchPlaceholder: 'Search Sessions',
+        emptyGroup: 'This group is empty. Drag a Session here.',
+        emptyAll: 'No Sessions yet.',
+        countTag: '{count}',
+        workspaceSave: 'Save to workspace',
+        workspaceSaveHint: 'File this Session into the workspace its working directory belongs to',
+        workspaceSaved: 'Saved into workspace “{title}”',
+        workspaceCreated: 'Created workspace “{title}” and saved it',
+        moveMenu: 'Move Session…',
+        moveTitle: 'Move Session',
+        moveHint: 'Put “{title}” in a group, or into the workspace its working directory belongs to.',
+        moveGroupSection: 'Groups',
+        moveWorkspaceSection: 'Workspaces',
+        moveWorkspaceNote: 'A workspace is decided by the Session working directory; the Harness refuses to move a Session into a workspace whose path differs, so only its own is selectable here.',
+        workspaceCurrent: 'Current workspace: {title}',
+        workspaceNone: 'This Session is not in any workspace yet.',
+        workspaceAttach: 'Add to workspace “{title}”',
+        workspaceAttachCreate: 'Create workspace “{title}” and add it',
+        workspaceAttachHint: 'its working directory is that path',
+        workspaceLocked: 'A workspace is decided by the working directory; the Session cannot be moved here',
+        workspaceNoCwd: 'This Session has no readable working directory, so it cannot join a workspace.',
+        moveGroupHint: 'Groups are your own filing, independent of where the Session runs or which workspace owns it.',
+        hoverGroup: 'Group: {name}',
+        busyNote: 'Working…',
+        openHint: 'Open this Session',
       },
     };
 
@@ -315,6 +443,59 @@ window.__ModuleLoader__.load({
 .dst-batch-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .dst-batch-skip{margin:0;padding-left:18px;font-size:11.5px;line-height:18px;
   color:var(--dsw-alias-state-warn-primary)}
+.dsg-layout{display:flex;gap:14px;align-items:flex-start;min-height:320px}
+.dsg-side{width:196px;flex-shrink:0;display:flex;flex-direction:column;gap:3px}
+.dsg-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.dsg-side-head{display:flex;align-items:center;gap:6px;font-size:11.5px;padding:2px 4px;
+  color:var(--dsw-alias-label-secondary)}
+.dsg-chip{display:flex;align-items:center;gap:7px;padding:6px 8px;border-radius:8px;cursor:pointer;
+  font-size:12.5px;line-height:18px;border:1px solid transparent;position:relative}
+.dsg-chip:hover{background:var(--dsw-alias-interactive-bg-hover)}
+.dsg-chip.active{background:var(--dsw-alias-interactive-bg-active,var(--dsw-alias-interactive-bg-hover));
+  border-color:var(--dsw-alias-border-l1);font-weight:600}
+.dsg-chip.drop{outline:2px dashed var(--dsw-alias-brand-primary);outline-offset:-3px}
+.dsg-dot{width:8px;height:8px;border-radius:999px;flex-shrink:0}
+.dsg-chip-label{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dsg-count{flex-shrink:0;font-size:10.5px;line-height:16px;padding:0 6px;border-radius:999px;
+  background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-secondary)}
+.dsg-chip-actions{display:flex;gap:2px;flex-shrink:0;opacity:.45;transition:opacity .12s}
+.dsg-chip:hover .dsg-chip-actions,.dsg-chip.active .dsg-chip-actions{opacity:1}
+.dsg-icon{appearance:none;border:0;background:transparent;cursor:pointer;border-radius:4px;
+  color:var(--dsw-alias-label-secondary);font-family:inherit;font-size:11px;line-height:16px;padding:0 3px}
+.dsg-icon:hover{background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary)}
+.dsg-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dsg-search{flex:1;min-width:120px;font-family:inherit;font-size:12px;padding:4px 8px;border-radius:6px;
+  border:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-layer-1);
+  color:var(--dsw-alias-label-primary)}
+.dsg-list{border:1px solid var(--dsw-alias-border-l1);border-radius:10px;overflow:hidden;
+  background:var(--dsw-alias-bg-layer-1);min-height:64px}
+.dsg-row{display:flex;align-items:center;gap:8px;padding:7px 10px;font-size:12.5px;line-height:20px;
+  border-top:1px solid var(--dsw-alias-border-l1);cursor:grab;position:relative}
+.dsg-row:first-child{border-top:0}
+.dsg-row:hover{background:var(--dsw-alias-interactive-bg-hover)}
+.dsg-row.dragging{opacity:.45}
+.dsg-row.before{box-shadow:inset 0 2px 0 var(--dsw-alias-brand-primary)}
+.dsg-row.after{box-shadow:inset 0 -2px 0 var(--dsw-alias-brand-primary)}
+.dsg-grip{flex-shrink:0;color:var(--dsw-alias-label-secondary);font-size:10px;letter-spacing:-2px}
+.dsg-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  color:var(--dsw-alias-label-primary);cursor:pointer}
+.dsg-title:hover{text-decoration:underline}
+.dsg-empty{padding:18px 12px;text-align:center;font-size:12px;color:var(--dsw-alias-label-secondary)}
+.dsg-note{font-size:11.5px;line-height:18px;color:var(--dsw-alias-label-secondary);margin:0}
+.dsg-error{font-size:11.5px;line-height:18px;margin:0;color:var(--dsw-alias-state-error-primary,
+  var(--dsw-alias-state-warn-primary))}
+.dsg-pick{display:flex;align-items:center;gap:8px;width:100%;text-align:left;font-family:inherit;
+  font-size:12.5px;line-height:20px;padding:7px 10px;border:0;border-top:1px solid var(--dsw-alias-border-l1);
+  background:transparent;color:var(--dsw-alias-label-primary);cursor:pointer}
+.dsg-pick:first-child{border-top:0}
+.dsg-pick:hover{background:var(--dsw-alias-interactive-bg-hover)}
+.dsg-pick.current{font-weight:600}
+.dsg-pick.locked{opacity:.55;cursor:default}
+.dsg-pick.locked:hover{background:transparent}
+.dsg-pick-path{flex:0 0 auto;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  font-size:10.5px;color:var(--dsw-alias-label-secondary);opacity:.8}
+.dsg-move-section{display:flex;flex-direction:column;gap:6px;margin-bottom:2px}
+.dsg-check-dot{margin-left:auto;font-size:11px;color:var(--dsw-alias-brand-primary)}
 `;
 
     function Style() {
@@ -1060,6 +1241,1002 @@ window.__ModuleLoader__.load({
       );
     }
 
+    /* -------------------------------------------------------------- groups */
+
+    // The management page's panel id. The shell keys `main` by the id a
+    // `sidebar.panellist` entry dispatches, so both registrations share it.
+    const PANEL_ID = 'session-bin-groups';
+    const ALL = '__all__';
+    const UNGROUPED = '__ungrouped__';
+
+    function groupOfState(state, sessionId) {
+      if (!state || !Array.isArray(state.groups)) return undefined;
+      for (const group of state.groups) {
+        if (Array.isArray(group.sessionIds) && group.sessionIds.includes(sessionId)) return group;
+      }
+      return undefined;
+    }
+
+    function lastSegment(path) {
+      if (typeof path !== 'string') return '';
+      const parts = path.split('/').filter((part) => part.length > 0);
+      return parts.length > 0 ? parts[parts.length - 1] : path;
+    }
+
+    function titleOfRow(row, t) {
+      const title = row && typeof row.title === 'string' ? row.title.trim() : '';
+      return title || (row && row.id) || t('unknownTitle');
+    }
+
+    // The hover card and the move dialog read the same tiny state; a short
+    // cache keeps hovering down the list from firing one request per row.
+    let groupsCache = { at: 0, state: null };
+    async function fetchGroupsState() {
+      if (groupsCache.state && Date.now() - groupsCache.at < 4000) return groupsCache.state;
+      const res = await call('groups');
+      groupsCache = { at: Date.now(), state: res.state || null };
+      return groupsCache.state;
+    }
+    function invalidateGroups() {
+      groupsCache = { at: 0, state: null };
+    }
+
+    function GroupsIcon({ size = 16 }) {
+      return h(
+        'svg',
+        { width: size, height: size, viewBox: '0 0 16 16', fill: 'none', 'aria-hidden': true },
+        h('circle', { cx: 2.2, cy: 3.6, r: 0.95, fill: 'currentColor' }),
+        h('circle', { cx: 2.2, cy: 8, r: 0.95, fill: 'currentColor' }),
+        h('circle', { cx: 2.2, cy: 12.4, r: 0.95, fill: 'currentColor' }),
+        h('path', {
+          d: 'M5.1 3.6h8.4M5.1 8h8.4M5.1 12.4h5.6',
+          stroke: 'currentColor',
+          strokeWidth: 1.3,
+          strokeLinecap: 'round',
+        }),
+      );
+    }
+
+    function GroupsPage(props) {
+      const t = useLocale();
+      const [data, setData] = React.useState(null);
+      const [error, setError] = React.useState(null);
+      const [busy, setBusy] = React.useState(false);
+      const [bucket, setBucket] = React.useState(ALL);
+      const [query, setQuery] = React.useState('');
+      const [draft, setDraft] = React.useState(null);
+      const [renaming, setRenaming] = React.useState(null);
+      const [confirming, setConfirming] = React.useState(null);
+      const [dropGroup, setDropGroup] = React.useState(null);
+      const [dropRow, setDropRow] = React.useState(null);
+      const [notice, setNotice] = React.useState(null);
+      const dragRef = React.useRef(null);
+
+      const load = React.useCallback(async () => {
+        try {
+          const res = await call('sessions');
+          setData(res);
+          setError(null);
+        } catch (failure) {
+          setError(t('actionFailed', { message: messageOf(failure) }));
+        }
+      }, [t]);
+
+      React.useEffect(() => {
+        load();
+      }, [load]);
+
+      const run = async (op, payload) => {
+        if (busy) return null;
+        setBusy(true);
+        setError(null);
+        try {
+          const res = await call(op, payload);
+          if (res && res.state) {
+            setData((current) => (current ? { ...current, state: res.state } : current));
+          }
+          invalidateGroups();
+          announceChange();
+          return res;
+        } catch (failure) {
+          setError(t('actionFailed', { message: messageOf(failure) }));
+          return null;
+        } finally {
+          setBusy(false);
+        }
+      };
+
+      const state = data ? data.state : null;
+      const sessions = data && Array.isArray(data.sessions) ? data.sessions : [];
+
+      const rows = React.useMemo(() => {
+        // Subagent children are folded under their parent in the shipped list;
+        // filing them separately would let one conversation live in two groups.
+        const usable = sessions.filter((row) => row && row.id && row.origin !== 'subagent');
+        const byId = new Map(usable.map((row) => [row.id, row]));
+        const order = (ids) =>
+          Array.isArray(ids) ? ids.filter((id) => byId.has(id)).map((id) => byId.get(id)) : [];
+        const groups = state && Array.isArray(state.groups) ? state.groups : [];
+        const assigned = new Set();
+        for (const group of groups) {
+          for (const id of Array.isArray(group.sessionIds) ? group.sessionIds : []) assigned.add(id);
+        }
+        const loose = order(state ? state.ungrouped : []);
+        const looseIds = new Set(loose.map((row) => row.id));
+        const rest = usable
+          .filter((row) => !assigned.has(row.id) && !looseIds.has(row.id))
+          .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        return { usable, byId, order, groups, ungrouped: [...loose, ...rest] };
+      }, [sessions, state]);
+
+      const matches = (list) => {
+        const needle = query.trim().toLowerCase();
+        if (needle.length === 0) return list;
+        return list.filter((row) => `${titleOfRow(row, t)} ${row.id}`.toLowerCase().includes(needle));
+      };
+
+      let visible;
+      if (bucket === ALL) {
+        visible = matches([...rows.usable].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)));
+      } else if (bucket === UNGROUPED) {
+        visible = matches(rows.ungrouped);
+      } else {
+        const group = rows.groups.find((item) => item.id === bucket);
+        visible = group ? matches(rows.order(group.sessionIds)) : [];
+      }
+
+      const assign = (sessionId, target, beforeSessionId) =>
+        run('assign', {
+          sessionId,
+          groupId: target === UNGROUPED || target === null ? null : target,
+          beforeSessionId: beforeSessionId || undefined,
+        });
+
+      const nextAnchor = (list, id, half) => {
+        const index = list.findIndex((row) => row.id === id);
+        if (index < 0) return undefined;
+        if (half === 'before') return id;
+        const after = list[index + 1];
+        return after ? after.id : undefined;
+      };
+
+      const onRowDragStart = (event, row) => {
+        dragRef.current = { id: row.id };
+        try {
+          event.dataTransfer.effectAllowed = 'move';
+          event.dataTransfer.setData('text/plain', row.id);
+        } catch {
+          /* dataTransfer may be unavailable outside a real browser */
+        }
+      };
+
+      const onRowDragEnd = () => {
+        dragRef.current = null;
+        setDropRow(null);
+        setDropGroup(null);
+      };
+
+      const halfOf = (event) => {
+        const rect = event.currentTarget.getBoundingClientRect();
+        return event.clientY < rect.top + rect.height / 2 ? 'before' : 'after';
+      };
+
+      const onRowDragOver = (event, row) => {
+        const active = dragRef.current;
+        if (!active || active.id === row.id) return;
+        event.preventDefault();
+        setDropRow({ id: row.id, half: halfOf(event) });
+      };
+
+      const onRowDrop = (event, row) => {
+        const active = dragRef.current;
+        if (!active) return;
+        event.preventDefault();
+        const half = halfOf(event);
+        setDropRow(null);
+        setDropGroup(null);
+        dragRef.current = null;
+        // "All Sessions" is an aggregate view, so a drop there has no stable
+        // position; only a drop on a group chip (left column) files a row.
+        if (bucket === ALL) return;
+        assign(active.id, bucket, nextAnchor(visible, row.id, half));
+      };
+
+      const onGroupDragOver = (event, groupId) => {
+        if (!dragRef.current) return;
+        event.preventDefault();
+        setDropGroup(groupId);
+      };
+
+      const onGroupDrop = (event, groupId) => {
+        const active = dragRef.current;
+        if (!active) return;
+        event.preventDefault();
+        setDropGroup(null);
+        setDropRow(null);
+        dragRef.current = null;
+        assign(active.id, groupId, undefined);
+      };
+
+      const saveToWorkspace = async (row) => {
+        const res = await run('workspace-attach', { sessionId: row.id });
+        if (res && res.workspace) {
+          const title = res.workspace.title || lastSegment(res.workspace.path || '') || res.workspace.id;
+          setNotice(t(res.created ? 'workspaceCreated' : 'workspaceSaved', { title }));
+          await load();
+        }
+      };
+
+      const createGroupNow = async () => {
+        const title = (draft || '').trim();
+        if (title.length === 0) return;
+        const res = await run('group-create', { title });
+        if (res) {
+          setDraft(null);
+          const created = res.state && res.state.groups ? res.state.groups[res.state.groups.length - 1] : null;
+          if (created) setBucket(created.id);
+        }
+      };
+
+      const commitRename = async () => {
+        if (!renaming) return;
+        const title = (renaming.title || '').trim();
+        if (title.length === 0) {
+          setRenaming(null);
+          return;
+        }
+        const res = await run('group-rename', { groupId: renaming.id, title });
+        if (res) setRenaming(null);
+      };
+
+      const deleteGroupNow = async (groupId) => {
+        const res = await run('group-delete', { groupId });
+        setConfirming(null);
+        if (res) setBucket((current) => (current === groupId ? UNGROUPED : current));
+      };
+
+      const openRow = (row) => {
+        if (props && typeof props.openSession === 'function') {
+          try {
+            props.openSession(row.id);
+          } catch {
+            /* leave the panel open */
+          }
+        }
+      };
+
+      const chipClass = (id) => {
+        const classes = ['dsg-chip'];
+        if (bucket === id) classes.push('active');
+        if (dropGroup === id) classes.push('drop');
+        return classes.join(' ');
+      };
+
+      const dot = (color) =>
+        h('span', {
+          className: 'dsg-dot',
+          style: color ? { background: color } : { border: '1px solid var(--dsw-alias-border-l1)' },
+        });
+
+      const simpleChip = (id, label, count) =>
+        h(
+          'div',
+          {
+            key: id,
+            className: chipClass(id),
+            role: 'button',
+            onClick: () => setBucket(id),
+            onDragOver: (event) => onGroupDragOver(event, id),
+            onDrop: (event) => onGroupDrop(event, id),
+          },
+          dot(null),
+          h('span', { className: 'dsg-chip-label', title: label }, label),
+          h('span', { className: 'dsg-count' }, t('countTag', { count })),
+        );
+
+      const groupChip = (group) => {
+        const count = Array.isArray(group.sessionIds)
+          ? group.sessionIds.filter((id) => rows.byId.has(id)).length
+          : 0;
+        if (renaming && renaming.id === group.id) {
+          return h(
+            'div',
+            { key: group.id, className: chipClass(group.id) },
+            dot(group.color),
+            h('input', {
+              className: 'dsg-search',
+              value: renaming.title,
+              autoFocus: true,
+              onChange: (event) => setRenaming({ id: group.id, title: event.target.value }),
+              onKeyDown: (event) => {
+                if (event.key === 'Enter') {
+                  event.preventDefault();
+                  commitRename();
+                }
+                if (event.key === 'Escape') {
+                  event.preventDefault();
+                  setRenaming(null);
+                }
+              },
+            }),
+            h('button', { type: 'button', className: 'dsg-icon', onClick: commitRename }, t('save')),
+          );
+        }
+        const pending = confirming === group.id;
+        return h(
+          'div',
+          {
+            key: group.id,
+            className: chipClass(group.id),
+            role: 'button',
+            onClick: () => setBucket(group.id),
+            onDragOver: (event) => onGroupDragOver(event, group.id),
+            onDrop: (event) => onGroupDrop(event, group.id),
+          },
+          dot(group.color),
+          h('span', { className: 'dsg-chip-label', title: group.title }, group.title || t('untitledGroup')),
+          h('span', { className: 'dsg-count' }, t('countTag', { count })),
+          pending
+            ? h(
+                'span',
+                { className: 'dsg-chip-actions', style: { display: 'flex' } },
+                h(
+                  'button',
+                  {
+                    type: 'button',
+                    className: 'dsg-icon',
+                    onClick: (event) => {
+                      event.stopPropagation();
+                      deleteGroupNow(group.id);
+                    },
+                  },
+                  t('confirmDeleteGroup'),
+                ),
+                h(
+                  'button',
+                  {
+                    type: 'button',
+                    className: 'dsg-icon',
+                    onClick: (event) => {
+                      event.stopPropagation();
+                      setConfirming(null);
+                    },
+                  },
+                  t('cancel'),
+                ),
+              )
+            : h(
+                'span',
+                { className: 'dsg-chip-actions' },
+                h(
+                  'button',
+                  {
+                    type: 'button',
+                    className: 'dsg-icon',
+                    title: t('rename'),
+                    onClick: (event) => {
+                      event.stopPropagation();
+                      setRenaming({ id: group.id, title: group.title || '' });
+                    },
+                  },
+                  '✎',
+                ),
+                h(
+                  'button',
+                  {
+                    type: 'button',
+                    className: 'dsg-icon',
+                    title: t('deleteGroup'),
+                    onClick: (event) => {
+                      event.stopPropagation();
+                      setConfirming(group.id);
+                    },
+                  },
+                  '🗑',
+                ),
+              ),
+        );
+      };
+
+      const rowElement = (row) => {
+        const half = dropRow && dropRow.id === row.id ? dropRow.half : null;
+        const group = groupOfState(state, row.id);
+        const classes = ['dsg-row'];
+        if (dragRef.current && dragRef.current.id === row.id) classes.push('dragging');
+        if (half) classes.push(half);
+        const title = titleOfRow(row, t);
+        return h(
+          'div',
+          {
+            key: row.id,
+            className: classes.join(' '),
+            draggable: true,
+            onDragStart: (event) => onRowDragStart(event, row),
+            onDragEnd: onRowDragEnd,
+            onDragOver: (event) => onRowDragOver(event, row),
+            onDrop: (event) => onRowDrop(event, row),
+          },
+          h('span', { className: 'dsg-grip', 'aria-hidden': true }, '::'),
+          h('span', { className: 'dsg-title', title: t('openHint'), onClick: () => openRow(row) }, title),
+          row.workspace
+            ? h('span', { className: 'dst-tag' }, row.workspace.title || lastSegment(row.workspace.path || ''))
+            : null,
+          bucket === ALL && group
+            ? h(
+                'span',
+                { className: 'dst-tag', style: { borderLeft: `3px solid ${group.color}`, paddingLeft: '5px' } },
+                group.title || t('untitledGroup'),
+              )
+            : null,
+          row.archived ? h('span', { className: 'dst-tag' }, t('archivedTag')) : null,
+          row.running ? h('span', { className: 'dst-tag' }, t('runningTag')) : null,
+          !row.workspace && !row.archived
+            ? h(
+                'button',
+                {
+                  type: 'button',
+                  className: 'dst-btn ghost',
+                  disabled: busy,
+                  title: t('workspaceSaveHint'),
+                  onClick: (event) => {
+                    event.stopPropagation();
+                    saveToWorkspace(row);
+                  },
+                },
+                t('workspaceSave'),
+              )
+            : null,
+        );
+      };
+
+      return h(
+        'div',
+        { className: 'dst-page' },
+        h(Style),
+        h(
+          'div',
+          { className: 'dst-head' },
+          h('h2', { className: 'dst-title' }, t('panelLabel')),
+          h('button', { type: 'button', className: 'dst-btn ghost', disabled: busy, onClick: load }, t('refresh')),
+        ),
+        h('p', { className: 'dsg-note' }, t('groupsHint')),
+        error ? h('p', { className: 'dsg-error', role: 'alert' }, error) : null,
+        notice ? h('p', { className: 'dsg-note', role: 'status' }, notice) : null,
+        data === null && error === null ? h('div', { className: 'dsg-empty' }, t('loading')) : null,
+        data
+          ? h(
+              'div',
+              { className: 'dsg-layout' },
+              h(
+                'div',
+                { className: 'dsg-side' },
+                h('div', { className: 'dsg-side-head' }, t('panelLabel')),
+                simpleChip(ALL, t('allSessions'), rows.usable.length),
+                rows.groups.map(groupChip),
+                simpleChip(UNGROUPED, t('ungroupedLabel'), rows.ungrouped.length),
+                draft === null
+                  ? h(
+                      'button',
+                      { type: 'button', className: 'dst-btn ghost', onClick: () => setDraft('') },
+                      `+ ${t('newGroup')}`,
+                    )
+                  : h(
+                      'div',
+                      { className: 'dsg-toolbar' },
+                      h('input', {
+                        className: 'dsg-search',
+                        value: draft,
+                        autoFocus: true,
+                        placeholder: t('groupNamePlaceholder'),
+                        onChange: (event) => setDraft(event.target.value),
+                        onKeyDown: (event) => {
+                          if (event.key === 'Enter') {
+                            event.preventDefault();
+                            createGroupNow();
+                          }
+                          if (event.key === 'Escape') {
+                            event.preventDefault();
+                            setDraft(null);
+                          }
+                        },
+                      }),
+                      h(
+                        'button',
+                        { type: 'button', className: 'dst-btn', disabled: busy, onClick: createGroupNow },
+                        t('create'),
+                      ),
+                      h('button', { type: 'button', className: 'dst-btn ghost', onClick: () => setDraft(null) }, t('cancel')),
+                    ),
+              ),
+              h(
+                'div',
+                { className: 'dsg-main' },
+                h(
+                  'div',
+                  { className: 'dsg-toolbar' },
+                  h('input', {
+                    className: 'dsg-search',
+                    value: query,
+                    placeholder: t('searchPlaceholder'),
+                    onChange: (event) => setQuery(event.target.value),
+                  }),
+                  busy ? h('span', { className: 'dsg-note' }, t('busyNote')) : null,
+                ),
+                h(
+                  'div',
+                  { className: 'dsg-list' },
+                  visible.length === 0
+                    ? h('div', { className: 'dsg-empty' }, bucket === ALL ? t('emptyAll') : t('emptyGroup'))
+                    : visible.map(rowElement),
+                ),
+              ),
+            )
+          : null,
+      );
+    }
+
+    /* ------------------------------------------- sidebar: move menu + hover */
+
+    let moveRequest = null;
+    const moveListeners = new Set();
+
+    function openMoveDialog(sessionId, title) {
+      moveRequest = { sessionId, title: title || '' };
+      for (const listener of moveListeners) listener();
+    }
+
+    function closeMoveDialog() {
+      moveRequest = null;
+      for (const listener of moveListeners) listener();
+    }
+
+    function useMoveRequest() {
+      const [request, setRequest] = React.useState(moveRequest);
+      React.useEffect(() => {
+        const listener = () => setRequest(moveRequest);
+        moveListeners.add(listener);
+        listener();
+        return () => {
+          moveListeners.delete(listener);
+        };
+      }, []);
+      return request;
+    }
+
+    function MoveToGroupRow(props) {
+      const t = useLocale();
+      const [, setMenuOpen] = props.useMenuOpenState();
+      const select = () => {
+        try {
+          setMenuOpen(false);
+        } catch {
+          /* the menu may already be closing */
+        }
+        openMoveDialog(props.sessionId, props.displayTitle);
+      };
+      const MenuItemButton = primitives && primitives.MenuItemButton;
+      if (MenuItemButton) {
+        const FolderIcon = primitives.IconFolderOpenRegular || primitives.IconFolderOpen;
+        return h(MenuItemButton, {
+          icon: FolderIcon ? h(FolderIcon, { size: 14 }) : undefined,
+          onSelect: select,
+          children: t('moveMenu'),
+        });
+      }
+      return h(
+        'button',
+        { type: 'button', role: 'menuitem', onClick: select, style: { display: 'block', width: '100%', textAlign: 'left' } },
+        t('moveMenu'),
+      );
+    }
+
+    function GroupHoverNote(props) {
+      const t = useLocale();
+      const sessionId = props && (props.sessionId || props.id);
+      const [group, setGroup] = React.useState(null);
+      React.useEffect(() => {
+        if (!sessionId) return undefined;
+        let alive = true;
+        fetchGroupsState()
+          .then((state) => {
+            if (alive) setGroup(groupOfState(state, sessionId) || null);
+          })
+          .catch(() => {
+            if (alive) setGroup(null);
+          });
+        return () => {
+          alive = false;
+        };
+      }, [sessionId]);
+      if (!sessionId || !group) return null;
+      return h('div', { className: 'dsg-note' }, t('hoverGroup', { name: group.title || t('untitledGroup') }));
+    }
+
+    /** Trailing-slash-insensitive path compare; the Host compares realpaths. */
+    function samePath(left, right) {
+      const norm = (value) => (typeof value === 'string' ? value.replace(/\/+$/, '') : '');
+      const a = norm(left);
+      return a.length > 0 && a === norm(right);
+    }
+
+    function MoveGroupDialog() {
+      const t = useLocale();
+      const request = useMoveRequest();
+      const [data, setData] = React.useState(null);
+      const [busy, setBusy] = React.useState(false);
+      const [error, setError] = React.useState(null);
+      const [draft, setDraft] = React.useState(null);
+      const [renaming, setRenaming] = React.useState(null);
+      const [confirming, setConfirming] = React.useState(null);
+      const key = request ? request.sessionId : null;
+
+      React.useEffect(() => {
+        if (!key) return undefined;
+        let alive = true;
+        setData(null);
+        setError(null);
+        setBusy(false);
+        setDraft(null);
+        setRenaming(null);
+        setConfirming(null);
+        // One read carries both axes: the group state and every workspace, so
+        // the dialog can explain a refused workspace move without a second trip.
+        call('sessions')
+          .then((res) => {
+            if (alive) setData(res);
+          })
+          .catch((failure) => {
+            if (alive) setError(messageOf(failure));
+          });
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') return;
+          event.preventDefault();
+          closeMoveDialog();
+        };
+        document.addEventListener('keydown', onKeyDown);
+        return () => {
+          alive = false;
+          document.removeEventListener('keydown', onKeyDown);
+        };
+      }, [key]);
+
+      if (!request) return null;
+
+      const state = data && data.state ? data.state : null;
+      const groups = state && Array.isArray(state.groups) ? state.groups : [];
+      const workspaces = data && Array.isArray(data.workspaces) ? data.workspaces : [];
+      const row =
+        data && Array.isArray(data.sessions)
+          ? data.sessions.find((item) => item && item.id === request.sessionId)
+          : undefined;
+      const current = groupOfState(state, request.sessionId);
+      const currentId = current ? current.id : UNGROUPED;
+      const cwd = row && typeof row.cwd === 'string' ? row.cwd : '';
+      const cwdName = lastSegment(cwd) || cwd;
+      const home = workspaces.find((workspace) => samePath(workspace.path, cwd));
+      const owned = row && row.workspace ? row.workspace : null;
+
+      const takeState = (next) => {
+        if (!next) return;
+        setData((currentData) => (currentData ? { ...currentData, state: next } : currentData));
+      };
+
+      const run = async (work) => {
+        if (busy) return null;
+        setBusy(true);
+        setError(null);
+        try {
+          const res = await work();
+          invalidateGroups();
+          announceChange();
+          return res;
+        } catch (failure) {
+          setError(t('actionFailed', { message: messageOf(failure) }));
+          return null;
+        } finally {
+          setBusy(false);
+        }
+      };
+
+      const choose = async (groupId) => {
+        const res = await run(() =>
+          call('assign', { sessionId: request.sessionId, groupId: groupId === UNGROUPED ? null : groupId }),
+        );
+        if (res) closeMoveDialog();
+      };
+
+      const attachWorkspace = async () => {
+        const res = await run(() => call('workspace-attach', { sessionId: request.sessionId }));
+        if (res) closeMoveDialog();
+      };
+
+      const createGroupNow = async () => {
+        const title = (draft || '').trim();
+        if (title.length === 0) return;
+        const res = await run(() => call('group-create', { title }));
+        if (!res) return;
+        takeState(res.state);
+        setDraft(null);
+        const created =
+          res.state && Array.isArray(res.state.groups) ? res.state.groups[res.state.groups.length - 1] : null;
+        // Creating a group here means you meant to file the Session into it.
+        if (created) await choose(created.id);
+      };
+
+      const commitRename = async () => {
+        if (!renaming) return;
+        const title = (renaming.title || '').trim();
+        if (title.length === 0) {
+          setRenaming(null);
+          return;
+        }
+        const res = await run(() => call('group-rename', { groupId: renaming.id, title }));
+        if (!res) return;
+        takeState(res.state);
+        setRenaming(null);
+      };
+
+      const deleteGroupNow = async (groupId) => {
+        const res = await run(() => call('group-delete', { groupId }));
+        setConfirming(null);
+        if (res) takeState(res.state);
+      };
+
+      const dot = (color) =>
+        h('span', {
+          className: 'dsg-dot',
+          style: color ? { background: color } : { border: '1px solid var(--dsw-alias-border-l1)' },
+        });
+
+      const pick = (id, label, color) =>
+        h(
+          'div',
+          {
+            key: id,
+            className: id === currentId ? 'dsg-pick current' : 'dsg-pick',
+            role: 'button',
+            onClick: () => {
+              if (!busy) choose(id);
+            },
+          },
+          dot(color),
+          h('span', { className: 'dsg-chip-label' }, label),
+          id === currentId ? h('span', { className: 'dsg-check-dot' }, '✓') : null,
+        );
+
+      const groupRow = (group) => {
+        if (renaming && renaming.id === group.id) {
+          return h(
+            'div',
+            { key: group.id, className: 'dsg-toolbar', style: { padding: '5px 8px' } },
+            h('input', {
+              className: 'dsg-search',
+              value: renaming.title,
+              autoFocus: true,
+              onChange: (event) => setRenaming({ id: group.id, title: event.target.value }),
+              onKeyDown: (event) => {
+                if (event.key === 'Enter') {
+                  event.preventDefault();
+                  commitRename();
+                }
+                if (event.key === 'Escape') {
+                  event.preventDefault();
+                  setRenaming(null);
+                }
+              },
+            }),
+            h('button', { type: 'button', className: 'dst-btn', disabled: busy, onClick: commitRename }, t('save')),
+            h(
+              'button',
+              { type: 'button', className: 'dst-btn ghost', onClick: () => setRenaming(null) },
+              t('cancel'),
+            ),
+          );
+        }
+        const active = group.id === currentId;
+        const pending = confirming === group.id;
+        return h(
+          'div',
+          {
+            key: group.id,
+            className: active ? 'dsg-pick current' : 'dsg-pick',
+            role: 'button',
+            onClick: () => {
+              if (!pending && !busy) choose(group.id);
+            },
+          },
+          dot(group.color),
+          h('span', { className: 'dsg-chip-label' }, group.title || t('untitledGroup')),
+          pending
+            ? h(
+                'span',
+                { className: 'dsg-chip-actions', style: { opacity: 1 } },
+                h(
+                  'button',
+                  {
+                    type: 'button',
+                    className: 'dsg-icon',
+                    disabled: busy,
+                    onClick: (event) => {
+                      event.stopPropagation();
+                      deleteGroupNow(group.id);
+                    },
+                  },
+                  t('confirmDeleteGroup'),
+                ),
+                h(
+                  'button',
+                  {
+                    type: 'button',
+                    className: 'dsg-icon',
+                    onClick: (event) => {
+                      event.stopPropagation();
+                      setConfirming(null);
+                    },
+                  },
+                  t('cancel'),
+                ),
+              )
+            : h(
+                'span',
+                { className: 'dsg-chip-actions' },
+                h(
+                  'button',
+                  {
+                    type: 'button',
+                    className: 'dsg-icon',
+                    title: t('rename'),
+                    onClick: (event) => {
+                      event.stopPropagation();
+                      setRenaming({ id: group.id, title: group.title || '' });
+                    },
+                  },
+                  '✎',
+                ),
+                h(
+                  'button',
+                  {
+                    type: 'button',
+                    className: 'dsg-icon',
+                    title: t('deleteGroup'),
+                    onClick: (event) => {
+                      event.stopPropagation();
+                      setConfirming(group.id);
+                    },
+                  },
+                  '🗑',
+                ),
+              ),
+          active ? h('span', { className: 'dsg-check-dot' }, '✓') : null,
+        );
+      };
+
+      const workspaceRow = (workspace) => {
+        const isCurrent = Boolean(owned && owned.id === workspace.id);
+        const attachable = !owned && Boolean(home) && home.id === workspace.id;
+        const locked = !isCurrent && !attachable;
+        return h(
+          'div',
+          {
+            key: workspace.id,
+            className: `dsg-pick${isCurrent ? ' current' : ''}${locked ? ' locked' : ''}`,
+            role: attachable ? 'button' : undefined,
+            title: locked ? t('workspaceLocked') : workspace.path,
+            onClick: attachable && !busy ? attachWorkspace : undefined,
+          },
+          dot(null),
+          h('span', { className: 'dsg-chip-label' }, workspace.title || lastSegment(workspace.path) || workspace.id),
+          h('span', { className: 'dsg-pick-path' }, lastSegment(workspace.path)),
+          isCurrent
+            ? h('span', { className: 'dsg-check-dot' }, '✓')
+            : attachable
+              ? h('span', { className: 'dsg-check-dot' }, '＋')
+              : h('span', { className: 'dsg-check-dot', style: { opacity: 0.45 } }, '🔒'),
+        );
+      };
+
+      const groupSection = h(
+        'div',
+        { className: 'dsg-move-section' },
+        h('div', { className: 'dsg-side-head' }, t('moveGroupSection')),
+        h('p', { className: 'dsg-note' }, t('moveGroupHint')),
+        !state
+          ? h('p', { className: 'dsg-note' }, t('loading'))
+          : h('div', { className: 'dsg-list' }, pick(UNGROUPED, t('ungroupedLabel'), null), groups.map(groupRow)),
+        draft === null
+          ? h(
+              'button',
+              { type: 'button', className: 'dst-btn ghost', onClick: () => setDraft('') },
+              `+ ${t('newGroup')}`,
+            )
+          : h(
+              'div',
+              { className: 'dsg-toolbar' },
+              h('input', {
+                className: 'dsg-search',
+                value: draft,
+                autoFocus: true,
+                placeholder: t('groupNamePlaceholder'),
+                onChange: (event) => setDraft(event.target.value),
+                onKeyDown: (event) => {
+                  if (event.key === 'Enter') {
+                    event.preventDefault();
+                    createGroupNow();
+                  }
+                  if (event.key === 'Escape') {
+                    event.preventDefault();
+                    setDraft(null);
+                  }
+                },
+              }),
+              h(
+                'button',
+                {
+                  type: 'button',
+                  className: 'dst-btn',
+                  disabled: busy || (draft || '').trim().length === 0,
+                  onClick: createGroupNow,
+                },
+                t('create'),
+              ),
+              h('button', { type: 'button', className: 'dst-btn ghost', onClick: () => setDraft(null) }, t('cancel')),
+            ),
+      );
+
+      const workspaceSection = h(
+        'div',
+        { className: 'dsg-move-section' },
+        h('div', { className: 'dsg-side-head' }, t('moveWorkspaceSection')),
+        owned
+          ? h(
+              'p',
+              { className: 'dsg-note' },
+              t('workspaceCurrent', { title: owned.title || lastSegment(owned.path || '') || owned.id }),
+            )
+          : cwd.length === 0
+            ? h('p', { className: 'dsg-note' }, t('workspaceNoCwd'))
+            : h(
+                'button',
+                { type: 'button', className: 'dst-btn', disabled: busy, onClick: attachWorkspace },
+                home
+                  ? t('workspaceAttach', { title: home.title || cwdName })
+                  : t('workspaceAttachCreate', { title: cwdName }),
+              ),
+        workspaces.length === 0 ? null : h('div', { className: 'dsg-list' }, workspaces.map(workspaceRow)),
+        h('p', { className: 'dsg-note' }, t('moveWorkspaceNote')),
+      );
+
+      return h(
+        React.Fragment,
+        null,
+        h(Style),
+        h(
+          'div',
+          {
+            className: 'dst-backdrop',
+            onMouseDown: (event) => {
+              if (event.target === event.currentTarget && !busy) closeMoveDialog();
+            },
+          },
+          h(
+            'div',
+            { className: 'dst-dialog', role: 'dialog', 'aria-modal': 'true', style: { width: 'min(460px,100%)' } },
+            h('h2', { className: 'dst-dialog-title' }, t('moveTitle')),
+            h('p', { className: 'dst-dialog-body' }, t('moveHint', { title: request.title || t('unknownTitle') })),
+            error ? h('p', { className: 'dsg-error', role: 'alert' }, error) : null,
+            !data && !error ? h('p', { className: 'dsg-note' }, t('loading')) : null,
+            data ? groupSection : null,
+            data ? workspaceSection : null,
+            h(
+              'div',
+              { className: 'dst-dialog-actions' },
+              h('button', { type: 'button', className: 'dst-btn', disabled: busy, onClick: closeMoveDialog }, t('cancel')),
+            ),
+          ),
+        ),
+      );
+    }
+
     /* ---------------------------------------------------------------- apply */
 
     return {
@@ -1074,6 +2251,57 @@ window.__ModuleLoader__.load({
         } catch {
           /* locale is optional for this half */
         }
+
+        // Read a client service without making the whole half depend on it: a
+        // composition without the layout service still gets the panel, only the
+        // "open this Session" jump degrades.
+        const service = (name) => {
+          try {
+            return ctx.get(name);
+          } catch {
+            return undefined;
+          }
+        };
+
+        const openSession = (sessionId) => {
+          const layout = service('layout');
+          try {
+            layout?.selectPanel?.(null);
+          } catch {
+            /* a composition without the layout service keeps the panel open */
+          }
+          const workspace = service('uiWorkspace');
+          try {
+            workspace?.openSession?.(sessionId);
+          } catch {
+            /* no workspace browser: the row simply does not navigate */
+          }
+        };
+
+        ctx.slots.inject('main', () => ctx.slots.register({
+          name: 'main',
+          key: PANEL_ID,
+          inject: () => ({ openSession }),
+        }, GroupsPage));
+
+        ctx.slots.inject('sidebar.panellist', () => ctx.slots.register({
+          name: 'sidebar.panellist',
+          id: PANEL_ID,
+          order: 60,
+          label: () => tt('panelLabel'),
+        }, GroupsIcon));
+
+        ctx.slots.inject('sidebar.workspaces.session.menu.item', () => ctx.slots.register({
+          name: 'sidebar.workspaces.session.menu.item',
+          id: 'session-trash-move',
+          order: 490,
+        }, MoveToGroupRow));
+
+        ctx.slots.inject('sidebar.session.row.hover', () => ctx.slots.register({
+          name: 'sidebar.session.row.hover',
+          id: 'session-trash-group',
+          order: 40,
+        }, GroupHoverNote));
 
         ctx.slots.inject('sidebar.workspaces.session.menu.item', () => ctx.slots.register({
           name: 'sidebar.workspaces.session.menu.item',
@@ -1093,6 +2321,12 @@ window.__ModuleLoader__.load({
           id: 'session-trash-dialog',
           order: 60,
         }, DeleteDialog));
+
+        ctx.slots.inject('shell.overlay', () => ctx.slots.register({
+          name: 'shell.overlay',
+          id: 'session-trash-move-dialog',
+          order: 61,
+        }, MoveGroupDialog));
       },
     };
   },

@@ -208,3 +208,170 @@ test('the agent tool maps action to op and can list and trash', async () => {
   assert.equal(trashed.ok, true);
   assert.equal(trashed.entry.sessionId, 'session-tool');
 });
+
+/* ------------------------------------------------------------------ groups */
+
+test('groups round-trip through the route: create, assign, rename, delete', async () => {
+  const before = await callRoute({ op: 'groups' });
+  assert.equal(before.status, 200);
+  assert.ok(Array.isArray(before.data.state.groups));
+
+  const created = await callRoute({ op: 'group-create', title: 'Projects' });
+  assert.equal(created.status, 200);
+  const group = created.data.state.groups[created.data.state.groups.length - 1];
+  assert.equal(group.title, 'Projects');
+
+  const assigned = await callRoute({ op: 'assign', sessionId: 'session-grouped', groupId: group.id });
+  assert.equal(assigned.status, 200);
+  assert.deepEqual(
+    assigned.data.state.groups.find((item) => item.id === group.id).sessionIds,
+    ['session-grouped'],
+  );
+
+  const renamed = await callRoute({ op: 'group-rename', groupId: group.id, title: 'Work' });
+  assert.equal(renamed.data.state.groups.find((item) => item.id === group.id).title, 'Work');
+
+  const removed = await callRoute({ op: 'group-delete', groupId: group.id });
+  assert.equal(removed.status, 200);
+  assert.equal(removed.data.state.groups.some((item) => item.id === group.id), false);
+  assert.ok(removed.data.state.ungrouped.includes('session-grouped'), 'members fall back to ungrouped');
+});
+
+test('assign refuses an unknown group with its own code', async () => {
+  const { status, data } = await callRoute({ op: 'assign', sessionId: 'session-x', groupId: 'g-nope' });
+  assert.equal(status, 404);
+  assert.equal(data.error.code, 'E_NO_GROUP');
+});
+
+test('sessions lists every header with its workspace membership', async () => {
+  const registry = {
+    list: () => [{ id: 'ws-1', title: 'Project', path: '/tmp/project', sessionIds: ['session-owned'] }],
+    archivedSessionIds: ['session-archived'],
+    pinnedSessionIds: [],
+  };
+  const sessionQuery = {
+    listSessions: async () => [
+      { header: { id: 'session-owned', cwd: '/tmp/project', createdAt: 2 } },
+      { header: { id: 'session-loose', cwd: '/tmp/loose', createdAt: 1 } },
+      { header: { id: 'session-archived', cwd: '/tmp/project', createdAt: 3 } },
+      { header: { id: 'session-child', cwd: '/tmp/project', createdAt: 4, origin: 'subagent' } },
+    ],
+  };
+  const { status, data } = await callRoute(
+    { op: 'sessions' },
+    { services: { workspaceRegistry: registry, sessionQuery } },
+  );
+  assert.equal(status, 200);
+  const byId = new Map(data.sessions.map((row) => [row.id, row]));
+  assert.equal(byId.get('session-owned').workspace.id, 'ws-1');
+  assert.equal(byId.get('session-loose').workspace, null);
+  assert.equal(byId.get('session-archived').archived, true);
+  assert.equal(byId.get('session-child').origin, 'subagent');
+  assert.ok(data.state && Array.isArray(data.state.groups), 'the same read carries the group state');
+});
+
+/* --------------------------------------------------------------- workspaces */
+
+function fakeRegistry({ workspaces = [], attachError } = {}) {
+  const calls = [];
+  const byId = new Map();
+  for (const workspace of workspaces) byId.set(workspace.id, workspace);
+  return {
+    calls,
+    list: () => workspaces,
+    get: (id) => byId.get(id),
+    resolveByPath: async (path) => workspaces.find((workspace) => workspace.path === path),
+    async create(path) {
+      calls.push(['create', path]);
+      const made = {
+        id: 'ws-new',
+        title: 'New',
+        path,
+        sessionIds: [],
+        async attachSession(sessionId) {
+          if (attachError) throw new Error(attachError);
+          calls.push(['attach', sessionId]);
+        },
+      };
+      byId.set(made.id, made);
+      workspaces.push(made);
+      return made;
+    },
+    async delete(id) {
+      calls.push(['delete', id]);
+      byId.delete(id);
+    },
+    archivedSessionIds: [],
+    pinnedSessionIds: [],
+  };
+}
+
+const looseQuery = {
+  listSessions: async () => [{ header: { id: 'session-loose', cwd: '/tmp/loose' } }],
+};
+
+test('workspace-attach creates the workspace its cwd names, then attaches', async () => {
+  const registry = fakeRegistry();
+  const { status, data } = await callRoute(
+    { op: 'workspace-attach', sessionId: 'session-loose' },
+    { services: { workspaceRegistry: registry, sessionQuery: looseQuery } },
+  );
+  assert.equal(status, 200);
+  assert.equal(data.created, true);
+  assert.equal(data.workspace.path, '/tmp/loose');
+  assert.deepEqual(registry.calls, [['create', '/tmp/loose'], ['attach', 'session-loose']]);
+});
+
+test('workspace-attach reuses an existing workspace for the same path', async () => {
+  const workspace = {
+    id: 'ws-1',
+    title: 'Loose',
+    path: '/tmp/loose',
+    sessionIds: [],
+    attachSession: async (sessionId) => {},
+  };
+  const registry = fakeRegistry({ workspaces: [workspace] });
+  const { status, data } = await callRoute(
+    { op: 'workspace-attach', sessionId: 'session-loose' },
+    { services: { workspaceRegistry: registry, sessionQuery: looseQuery } },
+  );
+  assert.equal(status, 200);
+  assert.equal(data.created, false);
+  assert.equal(data.workspace.id, 'ws-1');
+});
+
+test('workspace-attach refuses a Session that already belongs to a workspace', async () => {
+  const registry = {
+    list: () => [{ id: 'ws-a', title: 'A', path: '/tmp/a', sessionIds: ['session-loose'] }],
+    archivedSessionIds: [],
+    pinnedSessionIds: [],
+  };
+  const { status, data } = await callRoute(
+    { op: 'workspace-attach', sessionId: 'session-loose' },
+    { services: { workspaceRegistry: registry, sessionQuery: looseQuery } },
+  );
+  assert.equal(status, 409);
+  assert.equal(data.error.code, 'E_ALREADY_ACCOUNTED');
+});
+
+test('workspace-attach refuses a Session with no recorded cwd', async () => {
+  const registry = fakeRegistry();
+  const query = { listSessions: async () => [{ header: { id: 'session-loose' } }] };
+  const { status, data } = await callRoute(
+    { op: 'workspace-attach', sessionId: 'session-loose' },
+    { services: { workspaceRegistry: registry, sessionQuery: query } },
+  );
+  assert.equal(status, 409);
+  assert.equal(data.error.code, 'E_NO_CWD');
+});
+
+test('a refused attach deletes the workspace it had just created', async () => {
+  const registry = fakeRegistry({ attachError: 'its cwd resolves elsewhere' });
+  const { status, data } = await callRoute(
+    { op: 'workspace-attach', sessionId: 'session-loose' },
+    { services: { workspaceRegistry: registry, sessionQuery: looseQuery } },
+  );
+  assert.equal(status, 409);
+  assert.equal(data.error.code, 'E_ATTACH');
+  assert.deepEqual(registry.calls, [['create', '/tmp/loose'], ['delete', 'ws-new']]);
+});
