@@ -43,18 +43,65 @@ function readService(ctx, name) {
 function makeDeps(ctx) {
   const registry = () => readService(ctx, 'workspaceRegistry');
 
+  /**
+   * Every Session header this Host can see, assembled without asking one
+   * all-or-nothing service.
+   *
+   * `sessionQuery.listSessions()` is the tidy source, but it validates while it
+   * merges: one Session whose in-memory header disagrees with its stored log
+   * makes the WHOLE call reject with `SESSION_QUERY_SOURCE_CONFLICT`, which
+   * would take down listing, grouping, and every trash operation even though
+   * the Session being removed is untouched. One drifted row must not be able to
+   * block the others, so the two halves are read directly: the live registry
+   * and the persistence listing. Both are cheap and neither validates across
+   * Sessions. The strict corpus stays as the last resort for a Host that
+   * exposes nothing else.
+   */
   const headers = async () => {
-    const query = readService(ctx, 'sessionQuery');
-    if (query && typeof query.listSessions === 'function') {
-      const records = await query.listSessions();
-      return records.map((record) => record.header).filter(Boolean);
+    const seen = new Map();
+    const push = (header) => {
+      if (!header || typeof header.id !== 'string' || seen.has(header.id)) return;
+      seen.set(header.id, header);
+    };
+
+    const sessions = readService(ctx, 'sessions');
+    if (sessions && typeof sessions.list === 'function') {
+      try {
+        for (const session of sessions.list()) push(session && session.header);
+      } catch {
+        /* an unreadable live registry still leaves the stored half */
+      }
     }
+
     const persistence = readService(ctx, 'sessionPersistence');
     if (persistence && typeof persistence.list === 'function') {
-      const snapshots = await persistence.list();
-      return snapshots.map((snapshot) => snapshot.header).filter(Boolean);
+      try {
+        for (const snapshot of await persistence.list()) push(snapshot && snapshot.header);
+      } catch {
+        /* an unreadable store still leaves the live half */
+      }
     }
-    return [];
+
+    if (seen.size === 0) {
+      const query = readService(ctx, 'sessionQuery');
+      if (query && typeof query.listSessions === 'function') {
+        try {
+          for (const record of await query.listSessions()) push(record && record.header);
+        } catch (error) {
+          let logger;
+          try {
+            logger = ctx.logger;
+          } catch {
+            logger = undefined;
+          }
+          if (logger && typeof logger.warn === 'function') {
+            logger.warn(`session-bin: header listing failed: ${error instanceof Error ? error.message : String(error)}`);
+          }
+        }
+      }
+    }
+
+    return [...seen.values()];
   };
 
   const workspaceFor = (sessionId) => {

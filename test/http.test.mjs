@@ -375,3 +375,52 @@ test('a refused attach deletes the workspace it had just created', async () => {
   assert.equal(data.error.code, 'E_ATTACH');
   assert.deepEqual(registry.calls, [['create', '/tmp/loose'], ['delete', 'ws-new']]);
 });
+
+test('a conflicting host corpus does not block listing', async () => {
+  // The shipped `sessionQuery.listSessions()` validates while it merges: one
+  // Session whose in-memory header disagrees with its stored log rejects the
+  // whole call. That must not take the plugin's own listing down with it.
+  const poison = {
+    listSessions() {
+      throw new Error('session source headers conflict for session "session-drifted"');
+    },
+  };
+  const persistence = {
+    list: async () => [{ header: { id: 'session-stored', cwd: '/w', createdAt: 1 } }],
+  };
+  const sessions = {
+    list: () => [{ header: { id: 'session-live', cwd: '/w', createdAt: 2 } }],
+  };
+
+  const { status, data } = await callRoute(
+    { op: 'sessions' },
+    { services: { sessionQuery: poison, sessionPersistence: persistence, sessions } },
+  );
+
+  assert.equal(status, 200);
+  assert.deepEqual(
+    data.sessions.map((session) => session.id).sort(),
+    ['session-live', 'session-stored'],
+  );
+});
+
+test('a conflicting host corpus does not block a trash operation', async () => {
+  const dir = await seedSession('session-to-remove');
+  const poison = {
+    listSessions() {
+      throw new Error('session source headers conflict for session "session-drifted"');
+    },
+  };
+  const persistence = {
+    list: async () => [{ header: { id: 'session-to-remove', cwd: '/w', createdAt: 1 } }],
+  };
+
+  const { status, data } = await callRoute(
+    { op: 'trash', sessionId: 'session-to-remove' },
+    { services: { sessionQuery: poison, sessionPersistence: persistence } },
+  );
+
+  assert.equal(status, 200, JSON.stringify(data));
+  assert.equal(data.ok, true);
+  assert.equal(existsSync(dir), false);
+});
