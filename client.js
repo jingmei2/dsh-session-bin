@@ -413,7 +413,7 @@ window.__ModuleLoader__.load({
 .dst-error{color:var(--dsw-alias-state-error-primary);font-size:12px;line-height:18px;margin:0}
 .dst-warn{color:var(--dsw-alias-state-warn-primary);font-size:12px;line-height:18px;margin:0}
 .dst-backdrop{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;
-  background:var(--dsw-alias-bg-mask-drop,rgba(0,0,0,.32));padding:16px}
+  background:var(--dsw-alias-bg-mask-1,rgba(0,0,0,.32));padding:16px}
 .dst-dialog{width:min(420px,100%);box-sizing:border-box;background:var(--dsw-alias-bg-overlay);
   border:1px solid var(--dsw-alias-border-l1);border-radius:12px;padding:18px;
   box-shadow:0 18px 48px rgba(0,0,0,.24);display:flex;flex-direction:column;gap:10px;
