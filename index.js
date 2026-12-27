@@ -40,6 +40,24 @@ function readService(ctx, name) {
   }
 }
 
+/**
+ * 0.4 把工作区路径搬进了环境表，Workspace 上不再有 path；
+ * 0.2/0.3 仍直接给 path，两条路都留着。
+ */
+export function mainDirectoryOf(reg, workspace) {
+  if (!workspace) return undefined;
+  if (typeof workspace.path === 'string' && workspace.path.length > 0) return workspace.path;
+  const environments = reg && reg.environments;
+  if (environments && typeof environments.mainDirectory === 'function' && workspace.defaultEnvironmentId) {
+    try {
+      return environments.mainDirectory(workspace.defaultEnvironmentId);
+    } catch {
+      return undefined;
+    }
+  }
+  return undefined;
+}
+
 function makeDeps(ctx) {
   const registry = () => readService(ctx, 'workspaceRegistry');
 
@@ -193,6 +211,9 @@ function makeDeps(ctx) {
       const reg = registry();
       return reg && typeof reg.list === 'function' ? reg.list() : [];
     },
+    mainDirectory(workspace) {
+      return mainDirectoryOf(registry(), workspace);
+    },
     async resolveWorkspaceByPath(path) {
       const reg = registry();
       if (!reg || typeof reg.resolveByPath !== 'function') return undefined;
@@ -300,7 +321,9 @@ async function listSessions({ roots, deps }) {
   const owner = new Map();
   for (const workspace of workspaces) {
     for (const id of Array.isArray(workspace.sessionIds) ? workspace.sessionIds : []) {
-      if (!owner.has(id)) owner.set(id, { id: workspace.id, title: workspace.title, path: workspace.path });
+      if (!owner.has(id)) {
+        owner.set(id, { id: workspace.id, title: workspace.title, path: deps.mainDirectory(workspace) });
+      }
     }
   }
   const archived = new Set(deps.archivedIds());
@@ -326,7 +349,7 @@ async function listSessions({ roots, deps }) {
     workspaces: workspaces.map((workspace) => ({
       id: workspace.id,
       title: workspace.title,
-      path: workspace.path,
+      path: deps.mainDirectory(workspace),
       sessionIds: Array.isArray(workspace.sessionIds) ? [...workspace.sessionIds] : [],
     })),
     state: await readState(roots),
@@ -336,11 +359,9 @@ async function listSessions({ roots, deps }) {
 /**
  * Account a loose Session inside a Workspace.
  *
- * The Host's `attachSession` insists the Session's cwd equals the Workspace
- * path, and nothing can move a Session between two Workspaces — so this is a
- * one-way "put it where its directory says it belongs", creating that Workspace
- * when it does not exist yet. Anything else is refused with a readable reason
- * instead of a silent no-op.
+ * Resolve the Session's cwd to a Workspace (creating it when needed) and attach
+ * it there. A Session already accounted by another Workspace is refused rather
+ * than moved across Workspaces.
  */
 async function attachToWorkspace({ sessionId, deps }) {
   assertSessionId(sessionId);
@@ -348,8 +369,8 @@ async function attachToWorkspace({ sessionId, deps }) {
   if (owner) {
     throw new TrashError(
       'E_ALREADY_ACCOUNTED',
-      `这个会话已经属于工作区「${owner.title || owner.path || owner.id}」。DeepSeek Harness 不允许跨工作区搬会话`
-        + '（挂载要求会话的工作目录等于工作区路径），所以这里不提供移到另一个工作区。',
+      `这个会话已经属于工作区「${owner.title || deps.mainDirectory(owner) || owner.id}」。`
+        + 'DeepSeek Harness 不允许跨工作区搬会话，所以这里不提供移到另一个工作区。',
       409,
       { workspaceId: owner.id },
     );
@@ -381,7 +402,7 @@ async function attachToWorkspace({ sessionId, deps }) {
     throw new TrashError('E_ATTACH', `保存到工作空间失败：${message}`, 409);
   }
   return {
-    workspace: { id: workspace.id, title: workspace.title, path: workspace.path },
+    workspace: { id: workspace.id, title: workspace.title, path: deps.mainDirectory(workspace) },
     created,
   };
 }

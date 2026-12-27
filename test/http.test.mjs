@@ -424,3 +424,30 @@ test('a conflicting host corpus does not block a trash operation', async () => {
   assert.equal(data.ok, true);
   assert.equal(existsSync(dir), false);
 });
+
+test('listing resolves 0.4 workspace paths through the environment table', async () => {
+  // DSH 0.4 replaces Workspace.path with defaultEnvironmentId + environments.
+  const registry = {
+    list: () => [{
+      id: 'ws-04',
+      title: 'Four',
+      defaultEnvironmentId: 'env-main',
+      sessionIds: ['session-in-ws'],
+    }],
+    environments: { mainDirectory: (id) => (id === 'env-main' ? '/tmp/four' : undefined) },
+    archivedSessionIds: [],
+    pinnedSessionIds: [],
+  };
+  const sessions = {
+    list: () => [{ header: { id: 'session-in-ws', cwd: '/tmp/four', createdAt: 1 } }],
+  };
+
+  const { status, data } = await callRoute(
+    { op: 'sessions' },
+    { services: { workspaceRegistry: registry, sessions } },
+  );
+
+  assert.equal(status, 200, JSON.stringify(data));
+  assert.equal(data.workspaces[0].path, '/tmp/four');
+  assert.equal(data.sessions[0].workspace.path, '/tmp/four');
+});

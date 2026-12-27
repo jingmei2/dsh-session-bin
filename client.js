@@ -984,7 +984,7 @@ window.__ModuleLoader__.load({
           if (members.length > 0) {
             result.push({
               key: workspace.workspaceId,
-              label: workspace.title || workspace.cwd || t('unknownWorkspace'),
+              label: workspace.title || workspace.cwd || workspace.path || t('unknownWorkspace'),
               ids: members,
             });
           }
